@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>my-iconnect | Plataforma Inteligente para Condomínios</title>
+<link rel="shortcut icon" href="https://media.base44.com/images/public/69ded49886a4193ee99f263a/a1118ea88_53897f906_logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* RESET & BASICS */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #061A23;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* SCROLLBAR REPRODUZIDA APENAS PARA DESKTOP */
+@media (min-width: 769px) {
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-thumb { background: #0EA5C6; border-radius: 20px; }
+}
+
+/* CONTAINER PADRÃO PARA RESPONSIVIDADE */
+section {
+    padding: 80px 5%;
+}
+
+@media (min-width: 768px) {
+    section { padding: 100px 8%; }
+}
+
+/* BOTOES */
+.btn-outline {
+    display: inline-block;
+    border: 2px solid #0EA5C6;
+    padding: 14px 28px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #0EA5C6;
+    font-weight: 600;
+    transition: .3s ease;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    background: #0EA5C6;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(14,165,198,0.3);
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column-reverse; /* Mobile first: imagem acima ou abaixo */
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding-top: 60px;
+}
+
+.hero-text {
+    text-align: center;
+    width: 100%;
+}
+
+.hero-text h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text h2 span { color: #0EA5C6; }
+
+.hero-text p {
+    font-size: 1rem;
+    color: #c9d6dc;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* MUDANÇAS PARA PC (DESKTOP) NO HERO */
+@media (min-width: 980px) {
+    .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        padding-top: 100px;
+        gap: 60px;
+    }
+    .hero-text {
+        flex: 1;
+        text-align: left;
+    }
+    .hero-text h2 { font-size: 3.8rem; }
+    .hero-buttons { justify-content: flex-start; }
+    .hero-image {
+        flex: 1;
+        max-width: 450px;
+    }
+}
+
+/* SECTIONS COMMONS */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+@media (min-width: 768px) {
+    .section-title h2 { font-size: 2.8rem; }
+}
+
+.section-title p {
+    color: #a7bcc7;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* CARDS GRID */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna no mobile */
+    gap: 25px;
+}
+
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } } /* 2 colunas em tablets */
+@media (min-width: 1024px) { .cards { grid-template-columns: repeat(4, 1fr); } } /* 4 colunas em PC */
+
+.card {
+    background: linear-gradient(145deg,#0B2733,#081D27);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 30px 25px;
+    border-radius: 24px;
+    transition: .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #0EA5C6;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #0EA5C6;
+}
+
+.card ul { list-style: none; }
+
+.card ul li {
+    margin-bottom: 10px;
+    color: #d6e2e7;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* INFO GRID (CONTADORES) */
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 no mobile */
+    gap: 20px;
+}
+
+@media (min-width: 980px) {
+    .info { grid-template-columns: repeat(4, 1fr); } /* Linha única no PC */
+}
+
+.info-box {
+    background: #0B2733;
+    padding: 30px 15px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.info-box h3 {
+    font-size: 2.2rem;
+    color: #0EA5C6;
+    margin-bottom: 5px;
+}
+
+.info-box p {
+    color: #d3dfe5;
+    font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .info-box h3 { font-size: 2.8rem; }
+    .info-box p { font-size: 1rem; }
+}
+
+/* FOOTER */
+footer {
+    padding: 40px 5%;
+    text-align: center;
+    color: #9fb6c0;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+/* SHOW DE LUZES DE ABERTURA */
+.light-show{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* FEIXES */
+.beam{
+    position: absolute;
+    top: -20%;
+    width: 220px;
+    height: 150vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(14,165,198,.55),
+        rgba(14,165,198,.08),
+        transparent
+    );
+    filter: blur(25px);
+    opacity: 0;
+    transform: rotate(15deg);
+    animation: beamMove 6s ease-in-out infinite;
+}
+
+.beam1{
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.beam2{
+    left: 30%;
+    animation-delay: .8s;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.25),
+        rgba(14,165,198,.08),
+        transparent
+    );
+}
+
+.beam3{
+    right: 25%;
+    animation-delay: 1.5s;
+}
+
+.beam4{
+    right: 5%;
+    animation-delay: 2.2s;
+}
+
+@keyframes beamMove{
+    0%{
+        opacity:0;
+        transform: translateY(-120px) rotate(18deg);
+    }
+    20%{
+        opacity:.9;
+    }
+    50%{
+        opacity:.5;
+        transform: translateY(80px) rotate(-12deg);
+    }
+    100%{
+        opacity:0;
+        transform: translateY(160px) rotate(18deg);
+    }
+}
+
+/* BRILHO ATRÁS DO LOGO */
+.glow-center{
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(14,165,198,.35) 0%,
+            rgba(14,165,198,.10) 35%,
+            transparent 70%
+        );
+    filter: blur(30px);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow{
+    0%,100%{
+        transform: translateX(-50%) scale(1);
+        opacity:.7;
+    }
+    50%{
+        transform: translateX(-50%) scale(1.12);
+        opacity:1;
+    }
+}
+
+/* PARTÍCULAS */
+.particles::before,
+.particles::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(circle,#0EA5C6 1px, transparent 1px),
+        radial-gradient(circle,#ffffff 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    opacity:.18;
+    animation: particlesFloat 12s linear infinite;
+}
+
+.particles::after{
+    animation-duration: 18s;
+    opacity:.10;
+}
+
+@keyframes particlesFloat{
+    from{
+        transform: translateY(0);
+    }
+    to{
+        transform: translateY(-150px);
+    }
+}
+
+/* CONTEÚDO FICA ACIMA */
+section,
+footer{
+    position: relative;
+    z-index: 2;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .glow-center{
+        width:280px;
+        height:280px;
+        top:8%;
+    }
+
+    .beam{
+        width:140px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="light-show">
+    <div class="beam beam1"></div>
+    <div class="beam beam2"></div>
+    <div class="beam beam3"></div>
+    <div class="beam beam4"></div>
+
+    <div class="glow-center"></div>
+
+    <div class="particles"></div>
+</div>
+<section class="hero" id="sobre">
+    <div class="hero-text">
+        <h2>A Plataforma Inteligente para <span>Gestão Condominial</span></h2>
+        <p>
+            O my-iconnect conecta moradores, síndicos, porteiros
+            e prestadores de serviços em uma única plataforma moderna,
+            rápida e segura. Centralize tudo em um só lugar.
+        </p>
+        <div class="hero-buttons">
+            <a href="my-iconnect-apresentacao.pdf" class="btn-outline">Ver Funcionalidades</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://media.base44.com/images/public/69ded49886a4193ee99f263a/a1118ea88_53897f906_logo.png" alt="my-iconnect">
+    </div>
+</section>
+
+<section id="funcionalidades">
+    <div class="section-title">
+        <h2>Funcionalidades do Sistema</h2>
+        <p>Um sistema completo desenvolvido para modernizar condomínios com tecnologia, automação e comunicação em tempo real.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Síndico & Adm</h3>
+            <ul>
+                <li>✔ Chat interno</li>
+                <li>✔ Reserva de áreas</li>
+                <li>✔ Comunicados</li>
+                <li>✔ Manutenções</li>
+                <li>✔ Senhas e acessos</li>
+                <li>✔ Integração portaria</li>
+                <li>✔ Prestadores</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Prestadores</h3>
+            <ul>
+                <li>✔ Chamados em tempo real</li>
+                <li>✔ Sistema estilo Uber</li>
+                <li>✔ Aceite rápido</li>
+                <li>✔ Painel geral</li>
+                <li>✔ Chat com morador</li>
+                <li>✔ Serviços variados</li>
+                <li>✔ Controle de status</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Moradores</h3>
+            <ul>
+                <li>✔ Grupo interno</li>
+                <li>✔ Solicitações</li>
+                <li>✔ Contato com síndico</li>
+                <li>✔ Reserva de salão</li>
+                <li>✔ Acompanhar chamados</li>
+                <li>✔ Acesso a info</li>
+                <li>✔ Comunicação ágil</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Portaria</h3>
+            <ul>
+                <li>✔ Chat integrado</li>
+                <li>✔ Controle de acessos</li>
+                <li>✔ Info operacional</li>
+                <li>✔ Falar com morador</li>
+                <li>✔ Falar com manutenção</li>
+                <li>✔ Avisos rápidos</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="usuarios">
+    <div class="section-title">
+        <h2>Plataforma Completa</h2>
+        <p>O sistema foi projetado para suportar múltiplos condomínios, milhares de usuários simultâneos e diversos níveis de acesso.</p>
+    </div>
+
+    <div class="info">
+        <div class="info-box">
+            <h3>24h</h3>
+            <p>Comunicação ativa</p>
+        </div>
+        <div class="info-box">
+            <h3>100%</h3>
+            <p>Gestão em nuvem</p>
+        </div>
+        <div class="info-box">
+            <h3>Multi</h3>
+            <p>Condomínios</p>
+        </div>
+        <div class="info-box">
+            <h3>Cloud</h3>
+            <p>Segurança total</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 my-iconnect — Plataforma Inteligente para Condomínios loopweb26
+</footer>
+
+<script>
+// Simplificação: o efeito de scroll original que quebrava o layout mobile foi removido por performance, mantendo a transição limpa via CSS.
+</script>
+
+</body>
+</html>
